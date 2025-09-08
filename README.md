@@ -2,74 +2,62 @@
 
 AI‑powered virtual clothing try‑on using Google Gemini 2.5. Load the extension, add clothing images, capture your photo, and see results instantly.
 
-## Quick Start
+## Demo
 
-- Clone: `git clone <this-repo-url>` then open the folder
-- Open Chrome: go to `chrome://extensions/`
-- Enable Developer mode (top‑right)
-- Click “Load unpacked” and select this folder
-- Open “Details” → “Extension options” to set up camera + API key
+[![Demo Video](https://img.youtube.com/vi/sNmnOqACy7Y/0.jpg)](https://youtu.be/sNmnOqACy7Y)
 
-## Configure The API Key (No secrets in Git)
+## Local Development Setup
 
-- Open the extension’s Options page → paste your Gemini API key → Save.
-- The key is stored locally in Chrome’s storage on your device and is never committed or uploaded by this extension.
+1. **Clone the repository**
+   ```bash
+   git clone <this-repo-url>
+   cd clo
+   ```
 
-Note: The extension only sends your key to Google’s Gemini API when you initiate a try‑on request; it is not stored in any cloud by this project.
+2. **Load in Chrome**
+   - Open `chrome://extensions/`
+   - Enable "Developer mode" (top‑right toggle)
+   - Click "Load unpacked" → select this project folder
 
-## Grant Camera Permission
+3. **Configure API Key**
+   - Get a Gemini API key from Google AI Studio
+   - Click extension icon → "Extension options"
+   - Paste your API key → Save
+   - *Keys are stored locally in Chrome storage, never committed*
 
-- Open the extension’s Options page
-- Click “Grant Camera Permission” and test the camera
+4. **Grant Camera Permission**
+   - In Options page → "Grant Camera Permission" → Test camera
 
-## Use The Extension
+## Usage
 
-- Click the extension icon to open the popup
-- Add clothing images: right‑click any image on the web → “Add to clo” or upload in the popup
-- Capture or upload your photo
-- Click “Try On” to generate a result
+- Click extension icon to open popup
+- Add clothing: right‑click web images → "Add to clo" or upload directly
+- Capture/upload your photo → Click "Try On"
 - Save or compare results
 
-## Project Structure
+## Development
 
+**File Changes:**
+- HTML/CSS: Refresh extension popup immediately
+- JavaScript: Reload extension at `chrome://extensions/`
+
+**Project Structure:**
 ```
 clo/
-├── manifest.json
-├── .gitignore
-├── icons/
-│   └── logo.png
-├── pages/
-│   ├── popup.html
-│   ├── options.html
-│   └── offscreen.html
-├── src/
-│   ├── background.js       # Service worker; API calls; routing
-│   ├── popup.js            # Popup UI logic
-│   ├── options.js          # Options UI: camera + API key
-│   ├── offscreen.js        # Camera capture in offscreen document
-│   └── (scripts only)
-└── styles/
-    ├── popup.css
-    └── sidepanel.css
+├── manifest.json          # Extension config
+├── pages/                 # HTML pages
+├── src/                   # JavaScript logic
+├── styles/                # CSS files
+└── icons/                 # Extension icons
 ```
 
-## Important Security Notes
-
-- No hardcoded API keys in the repo. The previous inline key was removed.
-- `src/secrets.js` is git‑ignored by default. Do not commit real keys.
-- Keys set via Options are stored locally in Chrome storage.
-
-## Developing / Tweaking
-
-- Edits to `pages/` and `styles/` reflect immediately when you refresh the extension.
-- Background changes require reloading the extension from `chrome://extensions/`.
-- The service worker fetches Gemini endpoints:
-  - `gemini-2.5-flash-image-preview` (image generation)
-  - `gemini-2.5-flash-lite` (cheap metadata extraction)
+**Security:**
+- API keys stored locally only (never committed)
+- `src/secrets.js` is git‑ignored
 
 ## Troubleshooting
 
-- Missing API key: the popup prompts you to open Options and save it.
-- Camera blocked: open Options → grant permission; ensure no other app is using the camera.
-- Cross‑site images: the extension fetches images with appropriate host permissions; ensure the URL is accessible.
+- **Missing API key**: Popup prompts to set it in Options
+- **Camera blocked**: Grant permission in Options page
+- **Images not loading**: Check URL accessibility and permissions
 
