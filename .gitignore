@@ -1,0 +1,16 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Node/JS (if added later)
+node_modules/
+dist/
+build/
+coverage/
+
+# Local env/secrets
+.env
+.env.*
+*.local.*
+src/secrets.js
+

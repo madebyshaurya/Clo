@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "clo - Virtual Try-On",
+  "version": "1.0.0",
+  "description": "AI-powered virtual clothing try-on using your camera",
+  "permissions": [
+    "offscreen",
+    "storage",
+    "tabs",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "clo - Virtual Try-On",
+    "default_popup": "pages/popup.html"
+  },
+  "options_page": "pages/options.html",
+  "icons": {
+    "16": "icons/logo.png",
+    "48": "icons/logo.png",
+    "128": "icons/logo.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

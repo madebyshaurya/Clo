@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>clo - Virtual Try-On</title>
+  <link rel="stylesheet" href="../styles/popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Modern Header -->
+    <header class="header">
+      <div class="logo">
+        <img src="../icons/logo.png" alt="clo" class="logo-icon">
+        <div class="logo-content">
+          <div class="logo-text">clo</div>
+          <div class="logo-subtitle">AI Virtual Try-On</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="openSettingsGear" class="btn btn-secondary" title="Settings" style="min-height:40px; padding:10px 12px;">
+          <span class="btn-icon">⚙️</span>
+          <span class="btn-text" style="display:none;">Settings</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <!-- Step 1: Your Photo -->
+      <section class="step-section fade-in" id="photoSection">
+        <div class="step-header">
+          <div class="step-number">1</div>
+          <h3>Your Photo</h3>
+        </div>
+        <div class="photo-capture">
+          <div class="photo-buttons">
+            <button id="captureBtn" class="btn btn-primary btn-lg">
+              <span class="btn-icon">📷</span>
+              <span class="btn-text">Take Photo</span>
+            </button>
+            <input type="file" id="userUpload" accept="image/*" multiple style="display:none;">
+            <button id="userUploadBtn" class="btn btn-secondary btn-lg">
+              <span class="btn-icon">📁</span>
+              <span class="btn-text">Upload</span>
+            </button>
+          </div>
+          
+          <!-- Live Camera Feed -->
+          <div id="cameraFeed" class="camera-feed" style="display: none;">
+            <video id="liveVideo" class="live-video" autoplay muted playsinline></video>
+            <div class="camera-controls">
+              <button id="takePictureBtn" class="btn btn-success">
+                <span class="btn-icon">📸</span>
+                <span class="btn-text">Capture</span>
+              </button>
+              <button id="stopCameraBtn" class="btn btn-secondary">
+                <span class="btn-icon">⏹️</span>
+                <span class="btn-text">Stop</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Photo Preview -->
+          <div id="userPhotoPreview" class="photo-preview" style="display: none;">
+            <img id="userPhoto" class="preview-image">
+            <div class="preview-controls">
+              <button id="retakeBtn" class="btn btn-secondary">Retake</button>
+              <button id="usePhotoBtn" class="btn btn-primary">Use Photo</button>
+            </div>
+          </div>
+          
+          <!-- Photo Gallery -->
+          <div id="userGallery" class="thumb-gallery" aria-label="Your photos"></div>
+        </div>
+      </section>
+
+      <!-- Step 2: Clothing -->
+      <section class="step-section slide-up" id="clothingSection">
+        <div class="step-header">
+          <div class="step-number">2</div>
+          <h3>Clothing Items</h3>
+        </div>
+        <div class="clothing-upload">
+          <input type="file" id="clothingUpload" accept="image/*" multiple style="display: none;">
+          <button id="uploadBtn" class="btn btn-primary btn-lg" style="width: 100%;">
+            <span class="btn-icon">👔</span>
+            <span class="btn-text">Add Clothing</span>
+          </button>
+          
+          <!-- Clothing Preview -->
+          <div id="clothingPreview" class="photo-preview" style="display: none;">
+            <img id="clothingPhoto" class="preview-image">
+            <div class="preview-controls">
+              <button id="reuploadBtn" class="btn btn-secondary">Change</button>
+              <button id="useClothingBtn" class="btn btn-primary">Add Item</button>
+            </div>
+          </div>
+          
+          <!-- Clothing Gallery -->
+          <div id="clothingGallery" class="thumb-gallery" aria-label="Clothing items"></div>
+        </div>
+      </section>
+
+      <!-- Try On Action -->
+      <section class="try-on-section slide-up">
+        <!-- Selection Controls -->
+        <div class="select-controls" id="clothingSelectControls" style="display:none;">
+          <div style="display: flex; gap: 12px; justify-content: center; margin-bottom: 16px;">
+            <button id="selectAllClothingBtn" class="btn btn-secondary">Select All</button>
+            <button id="clearSelectedClothingBtn" class="btn btn-secondary">Clear</button>
+          </div>
+          <div class="text-center mb-2">
+            <span id="selectedCount" class="selected-count">0 selected</span>
+          </div>
+        </div>
+
+        <!-- Try On Buttons -->
+        <div style="display:flex; gap:12px;">
+          <button id="tryOnBtn" class="btn btn-success btn-lg" style="display: none; flex:1;">
+            <span class="btn-icon">✨</span>
+            <span class="btn-text">Try On</span>
+          </button>
+          <button id="trySelectedBtn" class="btn btn-accent btn-lg" style="display: none; flex:1;">
+            <span class="btn-icon">🎯</span>
+            <span class="btn-text">Try Selected (0)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Processing State -->
+      <section id="processingSection" class="processing-section" style="display: none;">
+        <div class="processing-animation">
+          <div class="spinner"></div>
+        </div>
+        <div class="processing-text">Creating your virtual try-on...</div>
+        <div class="processing-subtext">This usually takes a few seconds</div>
+      </section>
+
+      <!-- Results -->
+      <section id="resultSection" class="result-section" style="display: none;">
+        <div class="step-header">
+          <div class="step-number">✨</div>
+          <h3>Your Virtual Try-On</h3>
+        </div>
+        
+        <div class="result-image-container" id="resultContainer">
+          <img id="resultImage" class="result-image">
+        </div>
+        
+        <!-- Before/After Compare -->
+        <div id="compareWrapper" class="compare-wrapper" style="display:none;">
+          <div class="ba-container" id="baContainer">
+            <img id="baBefore" class="ba-img" alt="Before">
+            <div id="baAfterWrap" class="ba-after-wrap">
+              <img id="baAfter" class="ba-img" alt="After">
+            </div>
+            <input id="baSlider" type="range" min="0" max="100" value="50" class="ba-slider" />
+          </div>
+        </div>
+        
+        <!-- Multiple Results Grid -->
+        <div id="resultGrid" class="result-grid" style="display:none;"></div>
+        
+        <!-- Result Actions -->
+        <div class="result-actions">
+          <button id="saveBtn" class="btn btn-primary">
+            <span class="btn-icon">💾</span>
+            <span class="btn-text">Save</span>
+          </button>
+          <button id="compareBtn" class="btn btn-secondary">
+            <span class="btn-icon">🔄</span>
+            <span class="btn-text">Compare</span>
+          </button>
+          <button id="newTryOnBtn" class="btn btn-accent">
+            <span class="btn-icon">✨</span>
+            <span class="btn-text">Try Another</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Your Catalog -->
+      <section id="catalogSection" class="catalog-section">
+        <div class="step-header">
+          <div class="step-number">📚</div>
+          <h3>Your Collection</h3>
+        </div>
+        <button id="toggleCatalogBtn" class="btn btn-secondary">Show Collection</button>
+        <div id="catalogContent" style="display:none; margin-top:16px;">
+          <h4 class="catalog-title">Saved Photos</h4>
+          <div id="catalogUserGallery" class="thumb-gallery"></div>
+          <h4 class="catalog-title mt-3">Saved Clothing</h4>
+          <div id="catalogClothingGallery" class="thumb-gallery"></div>
+        </div>
+      </section>
+
+      <!-- Error State -->
+      <section id="errorSection" class="error-section" style="display: none;">
+        <div class="error-content">
+          <div class="error-icon">⚠️</div>
+          <h3>Something went wrong</h3>
+          <p id="errorMessage" class="error-message"></p>
+          <button id="retryBtn" class="btn btn-primary">Try Again</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="../src/popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+/* Side panel overrides for clo (moved to styles/) */
+html, body {
+  height: 100%;
+}
+body[data-context="sidepanel"] {
+  width: auto;
+  min-height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+.container {
+  min-height: 100%;
+}
+.main-content {
+  padding-bottom: 48px;
+}
+.thumb-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.thumb {
+  position: relative;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f7f7fb;
+  cursor: pointer;
+}
+.thumb img {
+  width: 100%;
+  height: 72px;
+  object-fit: cover;
+  display: block;
+}
+.thumb.selected {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.25);
+}
+/* Result image should maintain aspect ratio and fit width */
+#resultContainer {
+  position: relative;
+  width: 100%;
+}
+#resultImage {
+  width: 100%;
+  height: auto;
+  max-height: unset;
+}
