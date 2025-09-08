@@ -73,6 +73,3 @@ clo/
 - Camera blocked: open Options → grant permission; ensure no other app is using the camera.
 - Cross‑site images: the extension fetches images with appropriate host permissions; ensure the URL is accessible.
 
-## License
-
-Proprietary or personal use. Update this section if you plan to publish with a specific license.
